@@ -6,6 +6,7 @@ import Bio from './components/Bio';
 import Maternidad from './components/Maternidad';
 import Musica from './components/Musica';
 import Covers from './components/Covers';
+import Formatos from './components/Formatos';
 import Libro from './components/Libro';
 import Cita from './components/Cita';
 import Galeria from './components/Galeria';
@@ -26,6 +27,7 @@ export default function App() {
       <Maternidad />
       <Musica />
       <Covers />
+      <Formatos />
       <Libro />
       <Cita />
       <Galeria />

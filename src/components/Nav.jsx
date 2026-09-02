@@ -5,9 +5,10 @@ const links = [
   { href: '#maternidad', label: 'Maternidad' },
   { href: '#musica', label: 'Música' },
   { href: '#covers', label: 'Covers' },
+  { href: '#formatos', label: 'Formatos' },
   { href: '#libro', label: 'Libro' },
   { href: '#galeria', label: 'Galería' },
-  { href: '#agenda', label: 'Agenda' },
+  // { href: '#agenda', label: 'Agenda' },
   { href: '#contacto', label: 'Contacto' },
 ];
 
