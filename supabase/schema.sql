@@ -34,13 +34,18 @@ create table if not exists mensajes_contacto (
   created_at timestamptz default now()
 );
 
--- Tabla: libro_avisos (lista de espera para el lanzamiento del libro —
--- te sirve de base de clientes potenciales cuando abras la tienda online)
+-- Tabla: libro_avisos (reserva anticipada para el lanzamiento del libro)
 create table if not exists libro_avisos (
   id uuid primary key default gen_random_uuid(),
+  nombre text not null,
+  telefono text not null,
   email text not null unique,
   created_at timestamptz default now()
 );
+
+-- Migración para bases ya creadas con la versión anterior del esquema
+alter table libro_avisos add column if not exists nombre text;
+alter table libro_avisos add column if not exists telefono text;
 
 -- ============================================================
 -- Row Level Security (RLS)
@@ -67,7 +72,7 @@ create policy "Lectura publica shows" on shows
 create policy "Insertar mensaje de contacto" on mensajes_contacto
   for insert with check (true);
 
--- Cualquiera puede sumarse a la lista de avisos del libro, pero no leerla
+-- Cualquiera puede reservar una copia del libro, pero no leer la lista
 create policy "Insertar aviso libro" on libro_avisos
   for insert with check (true);
 

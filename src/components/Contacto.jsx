@@ -2,7 +2,7 @@ import { useState } from 'react';
 import emailjs from '@emailjs/browser';
 import { supabase } from '../lib/supabaseClient';
 
-const initialForm = { nombre: '', email: '', mensaje: '' };
+const initialForm = { nombre: '', numero: '', email: '', mensaje: '' };
 
 export default function Contacto() {
   const [form, setForm] = useState(initialForm);
