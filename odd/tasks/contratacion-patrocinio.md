@@ -22,10 +22,10 @@ Test runner: none configured. Verification is `npm run build` plus structural ch
 
 | ID | Specs | Route | Status | Evidence |
 | --- | --- | --- | --- | --- |
-| T1 | S1, S10 | inline | done | build ok, grep clean |
-| T2 | S2, S5, S6, S7, S8 | inline | done | build ok |
-| T3 | S3, S5, S6, S7, S8 | inline | done | build ok |
-| T4 | S4, S9 | inline | done | build ok |
+| T1 | S1, S10 | inline | done | `93e19c8` — build ok, grep clean |
+| T2 | S2, S5, S6, S7, S8 | inline | done | `82ca73d` — build ok |
+| T3 | S3, S5, S6, S7, S8 | inline | done | `0a6a565` — build ok |
+| T4 | S4, S9 | inline | done | `0bb2b46` — build ok, anchors resolve |
 
 ## Log
 
@@ -92,3 +92,13 @@ Test runner: none configured. Verification is `npm run build` plus structural ch
 - Existing reusable classes: `.eyebrow`, `.section-head`, `.formato-card`, `.formato-list`, `.formato-subhead`, `.badge-soon`, `.formato-duracion`, `.listen-btn`, `.form-success`.
 - Already on the site, so not repeated: biography (Bio), Géminis description (Musica), cover repertoire (Covers), formats and duration (Formatos), rehearsals/videoclips (Galeria), WhatsApp/Instagram/YouTube (Contacto).
 - Test-first exception: no test runner exists in `package.json`; verification is `npm run build` plus grep-based structural checks.
+
+### L4 — Verification
+
+- `npm run build` run after each step: green (vite 4.5.3, 152 → 155 modules, no warnings beyond npm update notice).
+- `grep -ri maternidad src/ index.html`: no references remain.
+- Every `href` in `Nav.jsx` resolves to an existing `id` in `src/components/*.jsx`.
+- WhatsApp links in `Contratacion.jsx`, `Patrocinio.jsx` and `Contacto.jsx` all use `https://wa.me/5493704619259`.
+- No dependency or deploy config touched (`package.json`, `vite.config.js` unchanged).
+- Visual check not performed in a real browser: no Chromium or Firefox binary is available in this environment (puppeteer cache empty, no system browser). Verification is structural plus production build.
+- Unused assets left in place (reported, not deleted): `public/images/maternidad1.jpg`, `maternidad2.jpg`, `maternidad3.jpg`.
