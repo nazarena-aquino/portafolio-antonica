@@ -1,3 +1,5 @@
+import { useState } from 'react';
+
 const WHATSAPP_URL = 'https://wa.me/5493704619259';
 
 const lugares = [
@@ -74,6 +76,8 @@ const rider = [
 ];
 
 export default function Contratacion() {
+  const [fotoError, setFotoError] = useState(false);
+
   return (
     <section className="contratacion" id="contratacion">
       <div className="section-head">
@@ -110,6 +114,20 @@ export default function Contratacion() {
           La experiencia en vivo
         </div>
         <div className="experiencia-layout">
+          <div className="experiencia-foto">
+            {fotoError ? (
+              <span className="experiencia-foto-fallback">
+                La banda en la sala de ensayo
+              </span>
+            ) : (
+              <img
+                src="/images/banda-ensayo.jpg"
+                alt="Antónica junto a su banda en la sala de ensayo, en Formosa"
+                loading="lazy"
+                onError={() => setFotoError(true)}
+              />
+            )}
+          </div>
           <div>
             <p className="body-copy">
               Cada escenario es distinto, y por eso la puesta se arma según lo
@@ -123,22 +141,22 @@ export default function Contratacion() {
               horario y al público. Podés ver el listado completo de versiones
               en <a className="inline-link" href="#covers">Covers</a>.
             </p>
+            <ul className="formato-list">
+              <li>
+                <strong>Repertorio:</strong> alrededor de la mitad de canciones
+                propias y la otra mitad versiones nacionales e internacionales.
+              </li>
+              <li>
+                <strong>Duración:</strong> puedo extender el show o dividirlo en
+                dos sets. Los formatos y la duración base están en{' '}
+                <a className="inline-link" href="#formatos">Formatos de show</a>.
+              </li>
+              <li>
+                <strong>Público:</strong> una propuesta amplia, pensada para
+                personas de 18 a 80 años.
+              </li>
+            </ul>
           </div>
-          <ul className="formato-list">
-            <li>
-              <strong>Repertorio:</strong> alrededor de la mitad de canciones
-              propias y la otra mitad versiones nacionales e internacionales.
-            </li>
-            <li>
-              <strong>Duración:</strong> puedo extender el show o dividirlo en
-              dos sets. Los formatos y la duración base están en{' '}
-              <a className="inline-link" href="#formatos">Formatos de show</a>.
-            </li>
-            <li>
-              <strong>Público:</strong> una propuesta amplia, pensada para
-              personas de 18 a 80 años.
-            </li>
-          </ul>
         </div>
       </div>
 
