@@ -1,4 +1,64 @@
+import { useState } from 'react';
+
 const WHATSAPP_URL = 'https://wa.me/5493704619259';
+
+const banda = [
+  {
+    nombre: 'Antónica',
+    rol: 'Voz y dirección artística',
+    foto: '/images/banda-antonella.jpg',
+  },
+  {
+    nombre: 'David Penayo',
+    rol: 'Guitarra y coros',
+    foto: '/images/banda-david.jpg',
+  },
+  {
+    nombre: 'Nicolás Chatruc',
+    rol: 'Bajo',
+    foto: '/images/banda-nicolas.jpg',
+  },
+  {
+    nombre: 'Horacio Fernández',
+    rol: 'Batería y coros',
+    foto: '/images/banda-horacio.jpg',
+  },
+  {
+    nombre: 'Jhon Saucedo',
+    rol: 'Teclados',
+    foto: '/images/banda-jhon.jpg',
+  },
+];
+
+function MemberCard({ persona }) {
+  const [fallo, setFallo] = useState(false);
+  const iniciales = persona.nombre
+    .split(' ')
+    .map((parte) => parte[0])
+    .join('')
+    .slice(0, 2);
+
+  return (
+    <div className="member-card">
+      <div className="member-photo">
+        {fallo ? (
+          <span className="member-iniciales" aria-hidden="true">
+            {iniciales}
+          </span>
+        ) : (
+          <img
+            src={persona.foto}
+            alt={`${persona.nombre}, ${persona.rol} de Antónica`}
+            loading="lazy"
+            onError={() => setFallo(true)}
+          />
+        )}
+      </div>
+      <h3>{persona.nombre}</h3>
+      <p>{persona.rol}</p>
+    </div>
+  );
+}
 
 const destinos = [
   {
@@ -80,6 +140,22 @@ export default function Patrocinio() {
           <a className="inline-link" href="#bio">Sobre mí</a> y en{' '}
           <a className="inline-link" href="#musica">Mi música</a>.
         </p>
+      </div>
+
+      <div className="patrocinio-block">
+        <div className="eyebrow" style={{ marginBottom: '1rem' }}>
+          La banda
+        </div>
+        <p className="body-copy">
+          Estas son las personas que hacen posible cada fecha. Mi voz y la
+          dirección artística, y cuatro músicos que dan forma al sonido en vivo
+          de Antónica.
+        </p>
+        <div className="banda-grid">
+          {banda.map((persona) => (
+            <MemberCard key={persona.nombre} persona={persona} />
+          ))}
+        </div>
       </div>
 
       <div className="patrocinio-block">
