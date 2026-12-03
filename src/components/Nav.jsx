@@ -2,7 +2,6 @@ import { useState } from 'react';
 
 const links = [
   { href: '#bio', label: 'Sobre mí' },
-  { href: '#maternidad', label: 'Maternidad' },
   { href: '#musica', label: 'Mi música' },
   { href: '#covers', label: 'Covers' },
   { href: '#formatos', label: 'Formatos' },
