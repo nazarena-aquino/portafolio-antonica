@@ -57,6 +57,11 @@ nav{
   .nav-links-desktop{ display:none; }
   .nav-toggle{ display:block; }
 }
+/* 9 ítems: achicamos un poco antes de llegar al límite del menú móvil */
+@media(min-width:901px) and (max-width:1180px){
+  .nav-bar{ padding-left:3vw; padding-right:3vw; }
+  .nav-links-desktop{ gap:0.9rem; font-size:0.6rem; letter-spacing:0.07em; }
+}
 @media(min-width:901px){
   .nav-mobile-menu{ display:none; }
 }
