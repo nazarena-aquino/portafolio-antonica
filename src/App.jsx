@@ -3,10 +3,11 @@ import SEO from './components/SEO';
 import Nav from './components/Nav';
 import Hero from './components/Hero';
 import Bio from './components/Bio';
-import Maternidad from './components/Maternidad';
 import Musica from './components/Musica';
 import Covers from './components/Covers';
 import Formatos from './components/Formatos';
+import Contratacion from './components/Contratacion';
+import Patrocinio from './components/Patrocinio';
 import Libro from './components/Libro';
 import Cita from './components/Cita';
 import Galeria from './components/Galeria';
@@ -24,10 +25,11 @@ export default function App() {
       <Nav />
       <Hero />
       <Bio />
-      <Maternidad />
       <Musica />
       <Covers />
       <Formatos />
+      <Contratacion />
+      <Patrocinio />
       <Libro />
       <Cita />
       <Galeria />

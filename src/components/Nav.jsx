@@ -2,10 +2,11 @@ import { useState } from 'react';
 
 const links = [
   { href: '#bio', label: 'Sobre mí' },
-  { href: '#maternidad', label: 'Maternidad' },
   { href: '#musica', label: 'Mi música' },
   { href: '#covers', label: 'Covers' },
   { href: '#formatos', label: 'Formatos' },
+  { href: '#contratacion', label: 'Contratación' },
+  { href: '#patrocinio', label: 'Patrocinio' },
   { href: '#libro', label: 'Mi libro' },
   { href: '#galeria', label: 'Galería' },
   // { href: '#agenda', label: 'Agenda' },

@@ -105,6 +105,7 @@ export default function Contacto() {
       <div className="socials">
         <a href="https://wa.me/5493704619259" target="_blank" rel="noreferrer">WhatsApp</a>
         <a href="https://www.instagram.com/antonica_oficial" target="_blank" rel="noreferrer">Instagram</a>
+        <a href="https://www.tiktok.com/@antonica_oficial" target="_blank" rel="noreferrer">TikTok</a>
         <a href="https://open.spotify.com/intl-es/artist/7dWByuTUJXpGzyAH8AO1tX?si=BY83phBwTfaQO40trcwEBA&nd=1&dlsi=69cb364cc5294cb3" target="_blank" rel="noreferrer">Spotify</a>
         <a href="https://www.youtube.com/@Antonica_oficial" target="_blank" rel="noreferrer">YouTube</a>
       </div>
