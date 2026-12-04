@@ -12,6 +12,8 @@ const banda = [
     nombre: 'David Penayo',
     rol: 'Guitarra y coros',
     foto: '/images/banda-david.jpg',
+    // foto horizontal: corregimos el encuadre para que quede centrado en él
+    posicion: '58% 50%',
   },
   {
     nombre: 'Nicolás Chatruc',
@@ -50,6 +52,7 @@ function MemberCard({ persona }) {
             src={persona.foto}
             alt={`${persona.nombre}, ${persona.rol} de Antónica`}
             loading="lazy"
+            style={persona.posicion ? { objectPosition: persona.posicion } : undefined}
             onError={() => setFallo(true)}
           />
         )}
